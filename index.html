@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReproTrack — Off-Infra Verify Mirror</title>
+    <meta name="description" content="Independent mirror of the ReproTrack public key + offline verifier, hosted on infrastructure separate from reprotrack.ca." />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1rem;
+        font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        display: flex;
+        justify-content: center;
+      }
+      main { max-width: 760px; width: 100%; }
+      h1 { color: #fbbf24; font-size: 1.5rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+      h2 { color: #f8fafc; font-size: 1.05rem; margin: 2rem 0 .5rem; }
+      .eyebrow { font: 600 11px/1 "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .2em; color: #fbbf24; margin: 0 0 .5rem; }
+      p, li { color: #cbd5e1; }
+      code, pre { background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 2px 6px; font: 13px/1.5 "SF Mono", Menlo, monospace; }
+      pre { padding: 12px; overflow-x: auto; white-space: pre; }
+      a { color: #38bdf8; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .links { list-style: none; padding: 0; margin: 1rem 0; }
+      .links li { padding: .5rem 0; border-top: 1px solid #1e293b; }
+      .links li:last-child { border-bottom: 1px solid #1e293b; }
+      .links a { font-weight: 600; }
+      .links .desc { display: block; color: #94a3b8; font-size: 13px; margin-top: .25rem; }
+      .note { background: #1e293b; border-left: 3px solid #fbbf24; padding: .75rem 1rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; color: #cbd5e1; font-size: 14px; }
+      hr { border: 0; border-top: 1px solid #1e293b; margin: 2rem 0; }
+      footer { font-size: 12px; color: #64748b; margin-top: 3rem; }
+      footer a { color: #94a3b8; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">ReproTrack · Off-Infra Verify Mirror</p>
+      <h1>Independent verification anchor</h1>
+      <p>
+        This page hosts an independent mirror of the ReproTrack export-bundle public key and the
+        offline verifier script. It runs on GitHub Pages — different infrastructure, different
+        credentials, different DNS provider from <a href="https://reprotrack.ca">reprotrack.ca</a>.
+      </p>
+      <p>
+        The point: an auditor verifying a ReproTrack export bundle can compare the public key in
+        three places. If all three agree, the verifier they're running is genuine. If they disagree,
+        one of the publishing surfaces has been tampered with.
+      </p>
+
+      <h2>Verification anchors (cross-reference all three)</h2>
+      <ul class="links">
+        <li>
+          <a href="./pubkey.pem">pubkey.pem (this mirror)</a>
+          <span class="desc">GitHub Pages, separate from reprotrack.ca's hosting stack.</span>
+        </li>
+        <li>
+          <a href="https://reprotrack.ca/verify/pubkey">reprotrack.ca/verify/pubkey</a>
+          <span class="desc">Production endpoint, served from Vercel.</span>
+        </li>
+        <li>
+          <a href="./verify.mjs">verify.mjs (bundled key, this mirror)</a>
+          <span class="desc">The public key is baked into the verifier source. Every export bundle ships its own copy of this script.</span>
+        </li>
+      </ul>
+
+      <div class="note">
+        <strong>If all three sources show the same key:</strong> the verifier is genuine — bundle verification is meaningful.
+        <br /><br />
+        <strong>If any one differs:</strong> stop, contact the clinic admin or the published successor contact, and treat the bundle as potentially compromised until the discrepancy is resolved.
+      </div>
+
+      <h2>How to verify an export bundle offline</h2>
+      <pre>unzip reprotrack-export-*.zip
+cd reprotrack-export-*
+node verify.mjs</pre>
+      <p>
+        <code>verify.mjs</code> ships inside the bundle. You can also download this mirror's copy and run it from outside the bundle — it doesn't matter which copy you use, as long as the bundled public key matches the keys at the two reference URLs above.
+      </p>
+
+      <h2>What this mirror does NOT contain</h2>
+      <ul>
+        <li>The clinic's actual sterilization records (those live inside the export bundle the clinic gives you)</li>
+        <li>Any private keys (only the public key is ever published)</li>
+        <li>The ReproTrack application itself</li>
+      </ul>
+
+      <hr />
+      <footer>
+        Maintained by Xponential Design.
+        Source: <a href="https://github.com/xponential-design/reprotrack-verify">github.com/xponential-design/reprotrack-verify</a>
+        · Operational app: <a href="https://reprotrack.ca">reprotrack.ca</a>
+      </footer>
+    </main>
+  </body>
+</html>
